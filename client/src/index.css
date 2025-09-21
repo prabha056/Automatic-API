@@ -1,68 +1,226 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+/* JSON API Tool Design System
+Modern developer-focused design with syntax highlighting and smooth animations.
+All colors MUST be HSL.
+*/
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
+@layer base {
   :root {
-    color: #213547;
-    background-color: #ffffff;
+    /* Core developer-focused palette */
+    --background: 220 15% 8%;
+    --foreground: 220 10% 95%;
+
+    --card: 220 15% 10%;
+    --card-foreground: 220 10% 95%;
+
+    --popover: 220 15% 12%;
+    --popover-foreground: 220 10% 95%;
+
+    /* Modern blue/purple primary */
+    --primary: 250 75% 65%;
+    --primary-foreground: 220 10% 95%;
+    --primary-glow: 250 75% 70%;
+
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 220 10% 85%;
+
+    --muted: 220 15% 12%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 250 60% 50%;
+    --accent-foreground: 220 10% 95%;
+
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 220 10% 95%;
+
+    --success: 140 70% 55%;
+    --success-foreground: 220 10% 95%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 15%;
+    --ring: 250 75% 65%;
+
+    /* JSON syntax highlighting */
+    --json-key: 210 75% 70%;
+    --json-string: 140 70% 65%;
+    --json-number: 30 85% 70%;
+    --json-boolean: 280 70% 75%;
+    --json-null: 220 10% 50%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-bg: linear-gradient(135deg, hsl(var(--background)), hsl(220 15% 12%));
+    --gradient-card: linear-gradient(135deg, hsl(var(--card)), hsl(220 15% 12%));
+
+    /* Shadows */
+    --shadow-elegant: 0 20px 40px -10px hsl(var(--primary) / 0.2);
+    --shadow-soft: 0 8px 30px -5px hsl(220 15% 5% / 0.4);
+
+    /* Animation */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
   }
-  a:hover {
-    color: #747bff;
+
+  /* Light theme (less common for dev tools) */
+  .light {
+    --background: 220 10% 98%;
+    --foreground: 220 15% 15%;
+    --card: 220 10% 100%;
+    --card-foreground: 220 15% 15%;
+    --border: 220 15% 85%;
+    --input: 220 10% 95%;
   }
-  button {
-    background-color: #f9f9f9;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background: var(--gradient-bg);
+    min-height: 100vh;
+  }
+
+  /* Code font for JSON */
+  .font-mono {
+    font-family: 'SF Mono', 'Monaco', 'Cascadia Code', 'Roboto Mono', monospace;
+  }
+}
+
+@layer components {
+  /* JSON Editor Styles */
+  .json-editor {
+    @apply bg-muted/30 border border-border rounded-lg p-4 font-mono text-sm;
+    @apply focus-within:ring-2 focus-within:ring-primary/50 focus-within:border-primary/50;
+    @apply transition-all duration-300;
+    background: linear-gradient(135deg, hsl(var(--muted) / 0.3), hsl(var(--muted) / 0.1));
+  }
+
+  /* Drag & Drop Styles */
+  .drop-zone {
+    @apply border-2 border-dashed border-muted-foreground/30 rounded-lg p-8;
+    @apply transition-all duration-300 hover:border-primary/50;
+  }
+
+  .drop-zone.drag-over {
+    @apply border-primary bg-primary/5;
+  }
+
+  /* Success state */
+  .success-card {
+    @apply bg-success/10 border border-success/30 rounded-lg p-4;
+    background: linear-gradient(135deg, hsl(var(--success) / 0.1), hsl(var(--success) / 0.05));
+  }
+
+  /* Error state */
+  .error-card {
+    @apply bg-destructive/10 border border-destructive/30 rounded-lg p-4;
+    background: linear-gradient(135deg, hsl(var(--destructive) / 0.1), hsl(var(--destructive) / 0.05));
+  }
+
+  /* Animated button */
+  .btn-primary {
+    @apply bg-primary hover:bg-primary/90 text-primary-foreground;
+    @apply shadow-lg hover:shadow-xl transform hover:scale-[1.02];
+    @apply transition-all duration-200;
+    background: var(--gradient-primary);
+  }
+
+  /* Loading animation */
+  .loading-dots::after {
+    content: '';
+    animation: loading-dots 1.5s infinite;
+  }
+
+  @keyframes loading-dots {
+    0%, 20% { content: '.'; }
+    40% { content: '..'; }
+    60%, 100% { content: '...'; }
+  }
+
+  /* Fade in animation */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Pulse glow animation */
+  .animate-pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% {
+      box-shadow: 0 0 5px hsl(var(--success) / 0.5);
+    }
+    50% {
+      box-shadow: 0 0 20px hsl(var(--success) / 0.8), 0 0 30px hsl(var(--success) / 0.4);
+    }
+  }
+
+  /* Hover animations */
+  .hover-lift {
+    transition: transform 0.2s ease-out;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Gradient text animation */
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradientShift 3s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Responsive text sizing */
+  .text-responsive {
+    font-size: clamp(0.875rem, 2.5vw, 1rem);
+  }
+
+  .text-responsive-lg {
+    font-size: clamp(1.125rem, 4vw, 1.5rem);
+  }
+
+  .text-responsive-xl {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
   }
 }
